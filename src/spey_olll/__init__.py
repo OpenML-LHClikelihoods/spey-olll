@@ -27,11 +27,12 @@ from spey.base.backend_base import BackendBase
 from spey.utils import ExpectationType
 from spey.optimizer.core import fit
 from ._version import __version__
-import sys
 
-sys.path.append(
-    "/Users/jackaraz/dev/MadAnalysis/spey-olll/OLLL"
-)  # Change before release, this is just for development purposes
+# import sys
+
+# sys.path.append(
+#     "/Users/jackaraz/dev/MadAnalysis/spey-olll/OLLL"
+# )  # Change before release, this is just for development purposes
 from nnAdapter import NNAdapter
 
 log = logging.getLogger("Spey")

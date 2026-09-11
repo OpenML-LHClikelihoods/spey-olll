@@ -1,5 +1,10 @@
 # spey-OLLL
 
+[![arxiv](https://img.shields.io/static/v1?style=plastic&label=arXiv&message=2307.06996&color=brightgreen)](https://arxiv.org/abs/2307.06996)
+[![DOI](https://img.shields.io/static/v1?style=plastic&label=DOI&message=10.21468/SciPostPhys.16.1.032&color=blue)](https://scipost.org/10.21468/SciPostPhys.16.1.032)
+
+<img src="https://raw.githubusercontent.com/SpeysideHEP/spey/main/docs/img/spey-plug-in.png" alt="Spey logo" style="float: right; margin-right: 20px" align="right" width=250px/>
+
 `spey-olll` is a plug-in for the [`spey`](https://github.com/SpeysideHEP/spey) statistical
 inference package that exposes likelihoods from
 [OLLL](https://github.com/OpenML-LHClikelihoods/OLLL) (Open Library of Learned
