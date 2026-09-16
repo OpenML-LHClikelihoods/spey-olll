@@ -19,8 +19,9 @@ authors = [
 ]
 requires-python = ">=3.10, <3.15"
 dependencies = [
-    "spey>=0.2.6",
+    "spey>=0.2.7",
     # "olll>=0.1.0",
+    "olll @ git+https://github.com/OpenML-LHClikelihoods/OLLL.git@main",
     "onnx>=1.10.0",
     "onnxruntime>=1.20.0",
 ]
