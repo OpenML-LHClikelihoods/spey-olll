@@ -20,7 +20,8 @@ Example:
 """
 
 import logging
-from typing import Callable, Dict, List, Optional, Tuple
+from typing import Dict, List, Optional, Tuple
+from collections.abc import Callable
 import numpy as np
 from spey.base import ModelConfig
 from spey.base.backend_base import BackendBase
@@ -67,9 +68,9 @@ class OLLLInterface(BackendBase):
 
     def __init__(
         self,
-        signal_yields: Dict[str, float],
+        signal_yields: dict[str, float],
         onnx_file: str,
-        session_options: Optional[Dict] = None,
+        session_options: dict | None = None,
     ):
         """
         Initialise the OLLL backend.
@@ -172,14 +173,19 @@ class OLLLInterface(BackendBase):
         multip = 1.0 if negative else -1.0
 
         def negloglikelihood_wrapper(pars: np.ndarray) -> float:
-            llhds = self.adapter.predict(
-                {k: self.signal_yields[k] * pars[0] for k in self.signal_yields},
-                yields_are_signal_yields=True,
-            )
-
             if expected in [ExpectationType.observed, ExpectationType.aposteriori]:
+                llhds = self.adapter.predict(
+                    {k: self.signal_yields[k] * pars[0] for k in self.signal_yields},
+                    yields_are_signal_yields=True,
+                    obs_as_bg=None,
+                )
                 return multip * llhds[f"nll{tag}_obs_1"]
             else:
+                llhds = self.adapter.predict(
+                    {k: self.signal_yields[k] * pars[0] for k in self.signal_yields},
+                    yields_are_signal_yields=True,
+                    obs_as_bg=[],
+                )
                 return multip * llhds[f"nll{tag}_exp_1"]
 
         return negloglikelihood_wrapper
@@ -246,10 +252,10 @@ class OLLLInterface(BackendBase):
         self,
         expected: ExpectationType = ExpectationType.observed,
         test_statistics: str = "qtilde",
-        init_pars: Optional[List[float]] = None,
-        par_bounds: Optional[List[Tuple[float, float]]] = None,
+        init_pars: list[float] | None = None,
+        par_bounds: list[tuple[float, float]] | None = None,
         **kwargs,
-    ) -> Tuple[float, np.ndarray]:
+    ) -> tuple[float, np.ndarray]:
         """
         Minimize the negative log-likelihood computed on the Asimov dataset.
 
