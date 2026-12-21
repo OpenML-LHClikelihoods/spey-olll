@@ -29,7 +29,7 @@ from spey.utils import ExpectationType
 from spey.optimizer.core import fit
 from ._version import __version__
 
-from nnAdapter import NNAdapter
+from hep_olll.nnAdapter import NNAdapter
 
 log = logging.getLogger("Spey")
 
