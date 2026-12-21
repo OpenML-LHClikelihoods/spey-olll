@@ -1,6 +1,6 @@
 """Test likelihood values"""
 
-from nnAdapter import NNAdapter
+from hep_olll.nnAdapter import NNAdapter
 import spey, os
 import numpy as np
 from pathlib import Path
