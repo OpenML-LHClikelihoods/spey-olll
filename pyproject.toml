@@ -7,7 +7,7 @@ name = "spey-olll"
 dynamic = ["version"]
 description = "OLLL plugin for spey interface"
 readme = {file = "README.md", content-type = "text/markdown"}
-license = {text = "MIT"}
+license = {text = "GPL-3.0"}
 authors = [
     {name = "Jack Y. Araz", email = "j.araz@ucl.ac.uk"},
     {name = "Wolfgang Waltenberger"},
@@ -26,7 +26,7 @@ dependencies = [
 ]
 classifiers = [
     "Intended Audience :: Science/Research",
-    "License :: OSI Approved :: MIT License",
+    "License :: OSI Approved :: GNU General Public License v3 (GPLv3)",
     "Operating System :: OS Independent",
     "Topic :: Scientific/Engineering :: Physics",
     "Programming Language :: Python",
