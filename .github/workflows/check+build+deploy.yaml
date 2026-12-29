@@ -16,9 +16,9 @@ jobs:
             fail-fast: false
             matrix:
                 python-version: ["3.10", "3.11", "3.12", "3.13"]
-                os: [ubuntu-latest, macos-latest]
+                os: [ubuntu-latest]
 
-        steps:
+        steps: &check-steps
             - uses: actions/checkout@v5
             - name: Set up Python ${{ matrix.python-version }}
               uses: actions/setup-python@v5
@@ -33,6 +33,20 @@ jobs:
               run: |
                   python -c 'import spey;spey.about()'
                   pytest --cov=spey-olll tests/*py #--cov-fail-under 99
+
+    # Kept separate so that a shortage of macOS runners cannot block a release:
+    # "build" and "deploy" do not wait for this job.
+    check-macos:
+        name: OS ${{ matrix.os }}, Python ${{ matrix.python-version }}
+        runs-on: ${{ matrix.os }}
+
+        strategy:
+            fail-fast: false
+            matrix:
+                python-version: ["3.10", "3.11", "3.12", "3.13"]
+                os: [macos-latest]
+
+        steps: *check-steps
 
     build:
         name: Build wheel and sdist
